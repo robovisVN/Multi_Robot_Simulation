@@ -1,0 +1,15 @@
+material qr_tag_1/qr_tag_1
+{
+    technique
+    {
+        pass
+        {
+            texture_unit
+            {
+                texture qr_tag_1.png
+                filtering none
+                scale 1.0 1.0
+            }
+        }
+    }
+}

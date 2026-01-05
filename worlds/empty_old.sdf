@@ -1,0 +1,747 @@
+<sdf version='1.7'>
+  <world name='default'>
+    <light name='sun' type='directional'>
+      <cast_shadows>1</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <contact>
+              <collide_bitmask>65535</collide_bitmask>
+              <ode/>
+            </contact>
+            <friction>
+              <ode>
+                <mu>100</mu>
+                <mu2>50</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics type='ode'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>1</shadows>
+    </scene>
+    <audio>
+      <device>default</device>
+    </audio>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <model name='qr_tag_1'>
+      <static>1</static>
+      <link name='qr_tag_1_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_1'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_1/materials/scripts</uri>
+              <uri>model://qr_tag_1/materials/textures</uri>
+              <name>qr_tag_1/qr_tag_1</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0.00076 -0.000424 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_2'>
+      <static>1</static>
+      <link name='qr_tag_2_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_2'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_2/materials/scripts</uri>
+              <uri>model://qr_tag_2/materials/textures</uri>
+              <name>qr_tag_2/qr_tag_2</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0.000271 -1.00014 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_3'>
+      <static>1</static>
+      <link name='qr_tag_3_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_3'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_3/materials/scripts</uri>
+              <uri>model://qr_tag_3/materials/textures</uri>
+              <name>qr_tag_3/qr_tag_3</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0.000723 -2.00339 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_4'>
+      <static>1</static>
+      <link name='qr_tag_4_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_4'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_4/materials/scripts</uri>
+              <uri>model://qr_tag_4/materials/textures</uri>
+              <name>qr_tag_4/qr_tag_4</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.000103 -3.00413 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_5'>
+      <static>1</static>
+      <link name='qr_tag_5_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_5'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_5/materials/scripts</uri>
+              <uri>model://qr_tag_5/materials/textures</uri>
+              <name>qr_tag_5/qr_tag_5</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0.001286 -4.00136 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_6'>
+      <static>1</static>
+      <link name='qr_tag_6_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_6'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_6/materials/scripts</uri>
+              <uri>model://qr_tag_6/materials/textures</uri>
+              <name>qr_tag_6/qr_tag_6</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0.000891 -5.00022 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_7'>
+      <static>1</static>
+      <link name='qr_tag_7_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_7'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_7/materials/scripts</uri>
+              <uri>model://qr_tag_7/materials/textures</uri>
+              <name>qr_tag_7/qr_tag_7</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.00033 -5.00271 0 0 -0 0</pose>
+    </model>
+    <model name='aws_robomaker_warehouse_ShelfD_01'>
+      <link name='link'>
+        <inertial>
+          <mass>30</mass>
+          <inertia>
+            <ixx>907.144</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>104.95</iyy>
+            <iyz>0</iyz>
+            <izz>824.248</izz>
+          </inertia>
+        </inertial>
+        <collision name='collision'>
+          <geometry>
+            <mesh>
+              <uri>model://aws_robomaker_warehouse_ShelfD_01/meshes/aws_robomaker_warehouse_ShelfD_01_collision.DAE</uri>
+              <scale>1 1 1</scale>
+            </mesh>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.2</mu>
+                <mu2>0.2</mu2>
+                <fdir1>0 0 0</fdir1>
+                <slip1>0</slip1>
+                <slip2>0</slip2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <mesh>
+              <uri>model://aws_robomaker_warehouse_ShelfD_01/meshes/aws_robomaker_warehouse_ShelfD_01_visual.DAE</uri>
+            </mesh>
+          </geometry>
+          <meta>
+            <layer>1</layer>
+          </meta>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <static>1</static>
+      <pose>-2.2927 -1.77113 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_8'>
+      <static>1</static>
+      <link name='qr_tag_8_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_8'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_8/materials/scripts</uri>
+              <uri>model://qr_tag_8/materials/textures</uri>
+              <name>qr_tag_8/qr_tag_8</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-2.00116 -4.99762 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_9'>
+      <static>1</static>
+      <link name='qr_tag_9_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_9'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_9/materials/scripts</uri>
+              <uri>model://qr_tag_9/materials/textures</uri>
+              <name>qr_tag_9/qr_tag_9</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.99714 -4.00455 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_10'>
+      <static>1</static>
+      <link name='qr_tag_10_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_10'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_10/materials/scripts</uri>
+              <uri>model://qr_tag_10/materials/textures</uri>
+              <name>qr_tag_10/qr_tag_10</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.9995 -3.00235 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_11'>
+      <static>1</static>
+      <link name='qr_tag_11_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_11'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_11/materials/scripts</uri>
+              <uri>model://qr_tag_11/materials/textures</uri>
+              <name>qr_tag_11/qr_tag_11</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.99714 -1.99971 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_12'>
+      <static>1</static>
+      <link name='qr_tag_12_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_12'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_12/materials/scripts</uri>
+              <uri>model://qr_tag_12/materials/textures</uri>
+              <name>qr_tag_12/qr_tag_12</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-2.00005 -0.994208 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_13'>
+      <static>1</static>
+      <link name='qr_tag_13_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_13'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_13/materials/scripts</uri>
+              <uri>model://qr_tag_13/materials/textures</uri>
+              <name>qr_tag_13/qr_tag_13</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.99939 -0.001373 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_14'>
+      <static>1</static>
+      <link name='qr_tag_14_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_14'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_14/materials/scripts</uri>
+              <uri>model://qr_tag_14/materials/textures</uri>
+              <name>qr_tag_14/qr_tag_14</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-1.99754 1.00002 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_15'>
+      <static>1</static>
+      <link name='qr_tag_15_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_15'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_15/materials/scripts</uri>
+              <uri>model://qr_tag_15/materials/textures</uri>
+              <name>qr_tag_15/qr_tag_15</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>-0.995715 0.99963 0 0 -0 0</pose>
+    </model>
+    <model name='qr_tag_16'>
+      <static>1</static>
+      <link name='qr_tag_16_link'>
+        <pose>0 0 0.001 0 -0 1.5708</pose>
+        <visual name='visual_qr_tag_16'>
+          <cast_shadows>0</cast_shadows>
+          <geometry>
+            <box>
+              <size>0.05 0.05 0.001</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://qr_tag_16/materials/scripts</uri>
+              <uri>model://qr_tag_16/materials/textures</uri>
+              <name>qr_tag_16/qr_tag_16</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0.002211 0.999851 0 0 -0 0</pose>
+    </model>
+    <state world_name='default'>
+      <sim_time>1032 879000000</sim_time>
+      <real_time>1036 638255965</real_time>
+      <wall_time>1725008594 617575363</wall_time>
+      <iterations>1032879</iterations>
+      <model name='aws_robomaker_warehouse_ShelfD_01'>
+        <pose>-1 -2 0 0 0 -1.57</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>-1 -2 0 0 0 -1.57</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='ground_plane'>
+        <pose>0 0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0 0 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_1'>
+        <pose>0 0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_1_link'>
+          <pose>0 0 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_10'>
+        <pose>-2 -3 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_10_link'>
+          <pose>-2 -3 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_11'>
+        <pose>-2 -2 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_11_link'>
+          <pose>-2 -2 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_12'>
+        <pose>-2 -1 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_12_link'>
+          <pose>-2 -1 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_13'>
+        <pose>-2 0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_13_link'>
+          <pose>-2 0 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_14'>
+        <pose>-2 1 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_14_link'>
+          <pose>-2 1 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_15'>
+        <pose>-1 1 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_15_link'>
+          <pose>-1 1 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_16'>
+        <pose>0 1 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_16_link'>
+          <pose>0 1 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_2'>
+        <pose>0 -1 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_2_link'>
+          <pose>0 -1 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_3'>
+        <pose>0 -2 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_3_link'>
+          <pose>0 -2 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_4'>
+        <pose>0 -3 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_4_link'>
+          <pose>0 -3 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_5'>
+        <pose>0 -4 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_5_link'>
+          <pose>0 -4 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_6'>
+        <pose>0 -5 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_6_link'>
+          <pose>0 -5 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_7'>
+        <pose>-1 -5 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_7_link'>
+          <pose>-1 -5 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_8'>
+        <pose>-2 -5 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_8_link'>
+          <pose>-2 -5 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='qr_tag_9'>
+        <pose>-2 -4 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='qr_tag_9_link'>
+          <pose>-2 -4 0.001 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <light name='sun'>
+        <pose>0 0 10 0 -0 0</pose>
+      </light>
+    </state>
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>-0.562614 4.66349 10.952 0 1.1138 -1.53578</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+  </world>
+</sdf>
