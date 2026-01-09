@@ -55,10 +55,10 @@
 
   <!-- ............................... LOAD MACROS ................................. -->
   <xacro:include filename="$(find bcr_bot)/urdf/materials.xacro"/>
-  <xacro:include filename="$(find bcr_bot)/urdf/macros.xacro"/>
+  <xacro:include filename="$(find bcr_bot)/urdf/macros_multi.xacro"/>
 
   <xacro:if value="$(arg sim_gazebo)">
-    <xacro:include filename="$(find bcr_bot)/urdf/gazebo.xacro"/>
+    <xacro:include filename="$(find bcr_bot)/urdf/gazebo_multi.xacro"/>
   </xacro:if>
 
   <xacro:if value="$(arg sim_ign)">

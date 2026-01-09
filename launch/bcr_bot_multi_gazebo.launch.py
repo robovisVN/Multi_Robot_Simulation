@@ -18,7 +18,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def make_robot(ns: str, x: str, y: str, yaw: str):
     bcr_bot_path = get_package_share_directory('bcr_bot')
-    xacro_path = join(bcr_bot_path, 'urdf', 'bcr_bot.xacro')
+    xacro_path = join(bcr_bot_path, 'urdf', 'bcr_bot_multi.xacro')
 
     ns_txt = TextSubstitution(text=ns)
     prefix_txt = TextSubstitution(text=f"{ns}/")
@@ -115,7 +115,7 @@ def generate_launch_description():
     )
 
     robot1 = make_robot('robot1', '0.0', '-0.4', '0.0')
-    robot2 = make_robot('robot2', '1.2', '-0.4', '0.0')
+    robot2 = make_robot('robot2', '0.9', '-0.4', '0.0')
 
     return LaunchDescription([
         AppendEnvironmentVariable(

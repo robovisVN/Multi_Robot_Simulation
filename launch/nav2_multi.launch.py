@@ -8,7 +8,7 @@ from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node, PushRosNamespace
 
 
-def amcl_node(use_sim_time, base_frame: str, odom_frame: str, scan_topic: str):
+def amcl_node(use_sim_time, ns: str):
     return Node(
         package='nav2_amcl',
         executable='amcl',
@@ -18,18 +18,19 @@ def amcl_node(use_sim_time, base_frame: str, odom_frame: str, scan_topic: str):
             'use_sim_time': use_sim_time,
             'tf_broadcast': True,
             'global_frame_id': 'map',
-            'odom_frame_id': odom_frame,
-            'base_frame_id': base_frame,
-            'scan_topic': scan_topic,
+            # AMCL phải dùng đúng frame thực tế của robot
+            'odom_frame_id': f'{ns}/odom',
+            'base_frame_id': f'{ns}/base_link',
+            'scan_topic': f'/{ns}/scan',
         }],
         remappings=[
             ('map', '/map'),
-            ('/initialpose', 'initialpose'),
+            ('/initialpose', 'initialpose'),  # -> /robotX/initialpose
         ],
     )
 
 
-def lifecycle_manager_for(nodes, use_sim_time, name='lifecycle_manager'):
+def lifecycle_manager_for(nodes, use_sim_time, name):
     return Node(
         package='nav2_lifecycle_manager',
         executable='lifecycle_manager',
@@ -44,14 +45,16 @@ def lifecycle_manager_for(nodes, use_sim_time, name='lifecycle_manager'):
 
 
 def robot_group(ns: str, use_sim_time):
-    base_frame = f'{ns}/base_link'
-    odom_frame = f'{ns}/odom'
-    scan_topic = f'/{ns}/scan'
-
     return GroupAction([
         PushRosNamespace(ns),
-        amcl_node(use_sim_time, base_frame, odom_frame, scan_topic),
-        lifecycle_manager_for(['amcl'], use_sim_time, name='lifecycle_manager_amcl'),
+
+        amcl_node(use_sim_time, ns),
+
+        lifecycle_manager_for(
+            nodes=['amcl'],
+            use_sim_time=use_sim_time,
+            name='lifecycle_manager_amcl'
+        ),
     ])
 
 
@@ -62,18 +65,25 @@ def generate_launch_description():
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
     map_yaml = LaunchConfiguration('map', default=os.path.join(pkg_bcr, 'config', 'bcr_map.yaml'))
 
-    # Map server global
+    # map_server global
     map_server = Node(
         package='nav2_map_server',
         executable='map_server',
         name='map_server',
         output='screen',
-        parameters=[{'use_sim_time': use_sim_time, 'yaml_filename': map_yaml}],
+        parameters=[{
+            'use_sim_time': use_sim_time,
+            'yaml_filename': map_yaml,
+        }],
     )
 
-    lifecycle_map = lifecycle_manager_for(['map_server'], use_sim_time, name='lifecycle_manager_map')
+    lifecycle_map = lifecycle_manager_for(
+        nodes=['map_server'],
+        use_sim_time=use_sim_time,
+        name='lifecycle_manager_map'
+    )
 
-    # RViz (dùng config mặc định của nav2)
+    # RViz
     rviz = Node(
         package='rviz2',
         executable='rviz2',
@@ -83,12 +93,36 @@ def generate_launch_description():
         parameters=[{'use_sim_time': use_sim_time}],
     )
 
+    # IMPORTANT: static TF phải ở GLOBAL (không PushRosNamespace)
+    map_to_robot1_odom = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='map_to_robot1_odom',
+        output='screen',
+        arguments=['0', '0', '0', '0', '0', '0', 'map', 'robot1/odom'],
+        parameters=[{'use_sim_time': use_sim_time}],
+    )
+
+    map_to_robot2_odom = Node(
+        package='tf2_ros',
+        executable='static_transform_publisher',
+        name='map_to_robot2_odom',
+        output='screen',
+        arguments=['0', '0', '0', '0', '0', '0', 'map', 'robot2/odom'],
+        parameters=[{'use_sim_time': use_sim_time}],
+    )
+
     return LaunchDescription([
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         DeclareLaunchArgument('map', default_value=os.path.join(pkg_bcr, 'config', 'bcr_map.yaml')),
 
         map_server,
         lifecycle_map,
+
+        # static TF global (giống launch 1 robot, chỉ khác child frame)
+        map_to_robot1_odom,
+        map_to_robot2_odom,
+
         rviz,
 
         robot_group('robot1', use_sim_time),
